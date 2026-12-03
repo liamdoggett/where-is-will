@@ -121,10 +121,10 @@ function renderNow(state) {
   const featured = state.featured;
   const upcoming = state.stops.filter((stop) => parseDate(stop.date) >= state.today);
   const lede = state.current
-    ? "He's in the building. Don't text — the answer is right here."
+    ? "He's in the building. The answer is right here."
     : state.next
-      ? "For family: look here before you text. No show tonight; next room is below."
-      : "The run is over. This page kept the rooms so you wouldn't have to ask.";
+      ? "For family. No show tonight; next room is below."
+      : "The run is over. These were the rooms.";
 
   const groups = new Map();
   upcoming.forEach((stop) => {
@@ -167,7 +167,7 @@ function renderNow(state) {
       }
       <div class="home-dates">
         <h2 class="section-title">The run</h2>
-        <p class="home-dates-lede">${upcoming.length} shows left · bookmark this, then leave him alone</p>
+        <p class="home-dates-lede">${upcoming.length} shows left · venue first, city second</p>
         ${dates || `<p class="empty">Nothing left on the route.</p>`}
       </div>
     </section>
@@ -224,7 +224,7 @@ function renderRoute(state) {
     <section class="wrap page-head">
       <p class="kicker">For family</p>
       <h1>The route</h1>
-      <p class="lede">${state.stops.length} shows, January through March. Same answer every time someone asks.</p>
+      <p class="lede">${state.stops.length} shows, January through March. Venue first, city second.</p>
       <div class="tools">${playedToggle}</div>
       ${months || `<p class="empty">Nothing left on the route.</p>`}
     </section>
@@ -258,7 +258,7 @@ function renderVenues(state) {
     <section class="wrap page-head">
       <p class="kicker">The buildings</p>
       <h1>Venues</h1>
-      <p class="lede">Search a city when someone asks which arena he's in.</p>
+      <p class="lede">The actual buildings, in the order the run hits them.</p>
       <div class="tools">
         <input class="find" data-find type="search" value="${esc(query)}" placeholder="Find a room or a city" aria-label="Find a venue" />
       </div>
@@ -357,7 +357,7 @@ function renderCalendar(state) {
         </div>
       </div>
       <div class="calendar-stack">${months}</div>
-      <p class="print-foot">For family. Check here before you text. Doors and show times are local.</p>
+      <p class="print-foot">For family. Doors and show times are local.</p>
     </section>
   `;
 }
